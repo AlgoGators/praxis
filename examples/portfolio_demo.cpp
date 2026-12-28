@@ -30,7 +30,7 @@ public:
     }
 };
 
-} // namespace
+}
 
 int main()
 {

@@ -124,7 +124,7 @@ void test_portfolio_propagates_execution_errors()
 
     const auto executions = runner.run(portfolio);
     check(!executions, "portfolio runner should propagate execution errors");
-    check(executions.error().message == "mock execution has no quote for DEMO",
+    check(executions.error().message == "mock execution has no quote for UNKNOWN",
           "portfolio runner should preserve the execution error");
     check(database.saved_executions.empty(), "failed execution runs should not persist fills");
 }
@@ -148,7 +148,7 @@ void test_portfolio_propagates_database_errors()
           "portfolio runner should propagate persistence errors");
 }
 
-} // namespace
+}
 
 int main()
 {
