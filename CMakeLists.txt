@@ -16,30 +16,13 @@ option(
     ${PROJECT_IS_TOP_LEVEL}
 )
 option(
-    AGXX_BUILD_EXAMPLES
-    "Enable building examples. Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }."
+    AGXX_BUILD_APPS
+    "Enable building applications. Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }."
     ${PROJECT_IS_TOP_LEVEL}
 )
 
-add_library(agxx INTERFACE)
-add_library(agxx::agxx ALIAS agxx)
-target_compile_features(agxx INTERFACE cxx_std_23)
-target_sources(
-    agxx
-    INTERFACE
-        FILE_SET HEADERS
-            BASE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/include"
-            FILES
-                "${CMAKE_CURRENT_SOURCE_DIR}/include/agxx/portfolio_runner.hpp"
-                "${CMAKE_CURRENT_SOURCE_DIR}/include/agxx/mock_adapters.hpp"
-                "${CMAKE_CURRENT_SOURCE_DIR}/include/agxx/strategies/no_op_strategy.hpp"
-)
+add_subdirectory(praxis)
 
-install(
-    TARGETS agxx
-    EXPORT agxxTargets
-    FILE_SET HEADERS
-)
 install(
     EXPORT agxxTargets
     FILE agxxTargets.cmake
@@ -69,6 +52,6 @@ if(AGXX_BUILD_TESTS)
     add_subdirectory(tests)
 endif()
 
-if(AGXX_BUILD_EXAMPLES)
-    add_subdirectory(examples)
+if(AGXX_BUILD_APPS)
+    add_subdirectory(apps)
 endif()

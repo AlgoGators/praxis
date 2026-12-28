@@ -5,13 +5,13 @@ from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
 class AgxxRecipe(ConanFile):
     name = "agxx"
     version = "0.1.0"
-    package_type = "header-library"
+    package_type = "static-library"
     settings = "os", "compiler", "build_type", "arch"
     exports_sources = (
         "CMakeLists.txt",
         "cmake/**",
-        "include/**",
-        "examples/**",
+        "praxis/**",
+        "apps/**",
         "tests/**",
     )
 

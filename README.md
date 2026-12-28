@@ -10,12 +10,12 @@ placeholder strategies.
 
 ## Temporary components
 
-- `MockDatabase` in `include/agxx/mock_adapters.hpp`: replace with the database
+- `MockDatabase` in `apps/portfolio_demo/mock_adapters.hpp`: replace with the database
   service adapter.
-- `MockExecutionService` in `include/agxx/mock_adapters.hpp`: replace with an
+- `MockExecutionService` in `apps/portfolio_demo/mock_adapters.hpp`: replace with an
   adapter for the selected trading API.
-- `DemoStrategy` in `examples/portfolio_demo.cpp`: replace with a real strategy.
-- `NoOpStrategy` in `include/agxx/strategies/no_op_strategy.hpp`: replace with
+- `DemoStrategy` in `apps/portfolio_demo/main.cpp`: replace with a real strategy.
+- `NoOpStrategy` in `praxis/include/agxx/strategies/no_op_strategy.hpp`: replace with
   a real strategy or remove when the strategy set is defined.
 
 ## Build and test
@@ -30,7 +30,8 @@ cmake --workflow --preset conan-debug
 
 Run the `agxx_portfolio_demo` executable produced by the build to see the same
 strategy run with two separate configurations and mock executions persisted
-back to the mock database.
+back to the mock database. Application sources are under `apps/`; the public
+library headers and implementation are under `praxis/include/` and `praxis/src/`.
 
 ## Integration
 
