@@ -3,7 +3,7 @@
 #include <memory>
 #include <vector>
 
-#include <agxx/mock_adapters.hpp>
+#include "mock_adapters.hpp"
 #include <agxx/strategies/no_op_strategy.hpp>
 
 namespace
