@@ -25,9 +25,7 @@ repository root run:
 
 ```sh
 conan install . --output-folder=build --build=missing -s build_type=Debug
-cmake --preset conan-debug
-cmake --build --preset conan-debug
-ctest --preset conan-debug
+cmake --workflow --preset conan-debug
 ```
 
 Run the `agxx_portfolio_demo` executable produced by the build to see the same
