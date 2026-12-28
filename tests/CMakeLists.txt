@@ -1,0 +1,3 @@
+add_executable(agxx_portfolio_runner_tests portfolio_runner_tests.cpp)
+target_link_libraries(agxx_portfolio_runner_tests PRIVATE agxx::agxx)
+add_test(NAME agxx_portfolio_runner_tests COMMAND agxx_portfolio_runner_tests)
