@@ -23,7 +23,7 @@ option(
 
 add_library(agxx INTERFACE)
 add_library(agxx::agxx ALIAS agxx)
-target_compile_features(agxx INTERFACE cxx_std_17)
+target_compile_features(agxx INTERFACE cxx_std_23)
 target_sources(
     agxx
     INTERFACE

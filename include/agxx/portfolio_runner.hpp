@@ -1,7 +1,7 @@
 #pragma once
 
+#include <expected>
 #include <memory>
-#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -37,6 +37,11 @@ struct Execution
     double price{};
 };
 
+struct ServiceError
+{
+    std::string message;
+};
+
 class Strategy
 {
 public:
@@ -62,15 +67,17 @@ class DatabaseService
 {
 public:
     virtual ~DatabaseService() = default;
-    virtual MarketData load_market_data() = 0;
-    virtual void save_executions(const std::vector<Execution>& executions) = 0;
+    virtual std::expected<MarketData, ServiceError> load_market_data() = 0;
+    virtual std::expected<void, ServiceError> save_executions(
+        const std::vector<Execution>& executions) = 0;
 };
 
 class ExecutionService
 {
 public:
     virtual ~ExecutionService() = default;
-    virtual Execution execute(const Order& order, const MarketData& market_data) = 0;
+    virtual std::expected<Execution, ServiceError> execute(
+        const Order& order, const MarketData& market_data) = 0;
 };
 
 class PortfolioRunner
@@ -81,26 +88,40 @@ public:
     {
     }
 
-    std::vector<Execution> run(const Portfolio& portfolio)
+    std::expected<std::vector<Execution>, ServiceError> run(const Portfolio& portfolio)
     {
-        const MarketData market_data = database_.load_market_data();
+        auto loaded_data = database_.load_market_data();
+        if (!loaded_data)
+        {
+            return std::unexpected(loaded_data.error());
+        }
+        const MarketData& market_data = *loaded_data;
         std::vector<Execution> executions;
 
         for (const StrategyRunner& runner : portfolio.strategies)
         {
             if (!runner.strategy)
             {
-                throw std::invalid_argument("portfolio strategy runner has no strategy");
+                return std::unexpected(ServiceError{"portfolio strategy runner has no strategy"});
             }
 
             for (Order order : runner.strategy->generate_orders(market_data, runner.config))
             {
                 order.strategy_id = runner.id;
-                executions.push_back(execution_service_.execute(order, market_data));
+                auto execution = execution_service_.execute(order, market_data);
+                if (!execution)
+                {
+                    return std::unexpected(execution.error());
+                }
+                executions.push_back(std::move(*execution));
             }
         }
 
-        database_.save_executions(executions);
+        auto saved = database_.save_executions(executions);
+        if (!saved)
+        {
+            return std::unexpected(saved.error());
+        }
         return executions;
     }
 

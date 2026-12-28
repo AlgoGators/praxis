@@ -5,6 +5,7 @@
 namespace agxx
 {
 
+// TODO: Replace with a real strategy or remove when the strategy set is defined.
 class NoOpStrategy final : public Strategy
 {
 public:

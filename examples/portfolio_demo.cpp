@@ -1,3 +1,4 @@
+#include <format>
 #include <iostream>
 #include <memory>
 #include <vector>
@@ -8,6 +9,7 @@
 namespace
 {
 
+// TODO: Replace with a real strategy implementation.
 class DemoStrategy final : public agxx::Strategy
 {
 public:
@@ -43,9 +45,14 @@ int main()
 
     agxx::PortfolioRunner runner(database, execution_service);
     const auto executions = runner.run(portfolio);
-    for (const auto& execution : executions)
+    if (!executions)
     {
-        std::cout << execution.strategy_id << ": " << execution.quantity << " "
-                  << execution.symbol << " @ " << execution.price << '\n';
+        std::cerr << std::format("Portfolio run failed: {}\n", executions.error().message);
+        return 1;
+    }
+    for (const auto& execution : *executions)
+    {
+        std::cout << std::format("{}: {} {} @ {}\n", execution.strategy_id,
+                                 execution.quantity, execution.symbol, execution.price);
     }
 }

@@ -1,13 +1,22 @@
 # agxx
 
-`agxx` is a C++17 library for running strategy instances in portfolios. A
+`agxx` is a C++23 library for running strategy instances in portfolios. A
 portfolio contains named strategy runners, each with its own configuration;
 the same strategy object can be reused with different configurations.
 
-`DatabaseService` and `ExecutionService` are injectable interfaces. The
-`MockDatabase` and `MockExecutionService` adapters provide an in-memory example
-that can be replaced by database and trading API integrations. `NoOpStrategy`
-is a compileable starting point for strategies that are not implemented yet.
+`DatabaseService` and `ExecutionService` are injectable interfaces that report
+failures with `std::expected`. The demo uses temporary mock adapters and
+placeholder strategies.
+
+## Temporary components
+
+- `MockDatabase` in `include/agxx/mock_adapters.hpp`: replace with the database
+  service adapter.
+- `MockExecutionService` in `include/agxx/mock_adapters.hpp`: replace with an
+  adapter for the selected trading API.
+- `DemoStrategy` in `examples/portfolio_demo.cpp`: replace with a real strategy.
+- `NoOpStrategy` in `include/agxx/strategies/no_op_strategy.hpp`: replace with
+  a real strategy or remove when the strategy set is defined.
 
 ## Build and test
 
@@ -31,4 +40,5 @@ Implement `Strategy::generate_orders` for a strategy and add a
 `StrategyRunner` with a unique id and configuration to a `Portfolio`. Supply
 implementations of `DatabaseService` and `ExecutionService` to
 `PortfolioRunner`; each run loads market data once, executes every generated
-order, and persists the executions.
+order, and persists the executions. Check the returned `std::expected` for
+service errors.
