@@ -10,7 +10,8 @@ class AgxxRecipe(ConanFile):
     exports_sources = (
         "CMakeLists.txt",
         "cmake/**",
-        "praxis/**",
+        "include/**",
+        "src/**",
         "apps/**",
         "tests/**",
     )

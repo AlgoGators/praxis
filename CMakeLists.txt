@@ -21,7 +21,7 @@ option(
     ${PROJECT_IS_TOP_LEVEL}
 )
 
-add_subdirectory(praxis)
+add_subdirectory(src)
 
 install(
     EXPORT agxxTargets
