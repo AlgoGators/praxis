@@ -1,1 +1,1 @@
-add_subdirectory(portfolio_demo)
+add_subdirectory(praxis)

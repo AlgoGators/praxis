@@ -1,7 +1,0 @@
-@PACKAGE_INIT@
-
-# TODO need to actually make agxx
-
-include("${CMAKE_CURRENT_LIST_DIR}/agxxTargets.cmake")
-
-check_required_components(agxx)
