@@ -14,13 +14,19 @@ find_package(agxx CONFIG REQUIRED)
 
 option(
     PRAXIS_BUILD_TESTS
-    "Enable building tests and test infrastructure. Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }."
+    "
+    Enable building tests and test infrastructure.
+    Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }.
+    "
     ${PROJECT_IS_TOP_LEVEL}
 )
 
 option(
     PRAXIS_BUILD_APPS
-    "Enable building applications. Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }."
+    "
+    Enable building applications.
+    Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }.
+    "
     ${PROJECT_IS_TOP_LEVEL}
 )
 
