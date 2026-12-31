@@ -7,8 +7,9 @@ project(
     VERSION 0.1.0
 )
 
-include(GNUInstallDirs)
-include(CMakePackageConfigHelpers)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(agxx CONFIG REQUIRED)
 

@@ -1,4 +1,4 @@
-#include "praxis/infrastructure/aws/sqs_message_queue.hpp"
+#include "sqs_message_queue.hpp"
 
 #include <aws/sqs/model/DeleteMessageRequest.h>
 #include <aws/sqs/model/ReceiveMessageRequest.h>
@@ -43,9 +43,13 @@ std::optional<messaging::Message> SqsMessageQueue::receive() {
 }
 
 void SqsMessageQueue::acknowledge(const messaging::Message &message) {
+  if (!message.receipt_handle) {
+    throw std::invalid_argument("SQS message has no receipt handle");
+  }
+
   Aws::SQS::Model::DeleteMessageRequest request;
   request.SetQueueUrl(queue_url_);
-  request.SetReceiptHandle(message.receipt_handle);
+  request.SetReceiptHandle(*message.receipt_handle);
 
   auto outcome = client_.DeleteMessage(request);
 

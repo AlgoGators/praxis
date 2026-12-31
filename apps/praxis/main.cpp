@@ -1,14 +1,13 @@
-#include "praxis/infrastructure/aws/sqs_message_queue.hpp"
-#include "praxis/worker.hpp"
-
-#include <aws/core/Aws.h>
+#include "sqs_message_queue.hpp"
+#include "sdk_runtime.hpp"
+#include "praxis/worker/worker.hpp"
 
 #include <cstdlib>
+#include <iostream>
 #include <stdexcept>
 
 int main() {
-  Aws::SDKOptions options;
-  Aws::InitAPI(options);
+  praxis::infrastructure::aws::SdkRuntime sdk_runtime;
 
   int exit_code = 0;
 
@@ -31,6 +30,5 @@ int main() {
     }
   }
 
-  Aws::ShutdownAPI(options);
   return exit_code;
 }
