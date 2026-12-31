@@ -40,7 +40,26 @@ class praxisRecipe(ConanFile):
         #   self.requires("drogon/...")
 
         if getattr(self.options, "with_worker", False):
-            self.requires("aws-sdk-cpp/1.11.915")
+            self.requires(
+                "aws-sdk-cpp/1.11.915",
+                options={
+                    "aws-sdk-cpp/*:sqs": True,
+                    "aws-sdk-cpp/*:access-management": False,
+                    "aws-sdk-cpp/*:cognito-identity": False,
+                    "aws-sdk-cpp/*:iam": False,
+                    "aws-sdk-cpp/*:identity-management": False,
+                    "aws-sdk-cpp/*:kms": False,
+                    "aws-sdk-cpp/*:monitoring": False,
+                    "aws-sdk-cpp/*:polly": False,
+                    "aws-sdk-cpp/*:s3": False,
+                    "aws-sdk-cpp/*:s3-transfer": False,
+                    "aws-sdk-cpp/*:s3-encryption": False,
+                    "aws-sdk-cpp/*:sts": False,
+                    "aws-sdk-cpp/*:text-to-speech": False,
+                    "aws-sdk-cpp/*:transfer": False,
+                    "aws-sdk-cpp/*:shared": False,
+                },
+            )
 
     def build_requirements(self):
         if self.test_requires is None:
