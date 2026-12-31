@@ -1,6 +1,6 @@
-#include "sqs_message_queue.hpp"
-#include "sdk_runtime.hpp"
 #include "praxis/worker/worker.hpp"
+#include "sdk_runtime.hpp"
+#include "sqs_message_queue.hpp"
 
 #include <cstdlib>
 #include <iostream>
