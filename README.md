@@ -1,6 +1,6 @@
-# agxx
+# praxis
 
-`agxx` is a C++23 library for running strategy instances in portfolios.
+`praxis` is a C++23 application for running strategy instances in portfolios.
 
 ```sh
 conan install . --output-folder=build --build=missing -s build_type=Debug
