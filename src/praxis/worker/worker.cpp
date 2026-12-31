@@ -1,6 +1,6 @@
 #include "praxis/worker/worker.hpp"
 
-#include <iostream>
+#include <print>
 
 namespace praxis {
 
@@ -16,11 +16,11 @@ void Worker::run() {
 
     try {
       // TODO: Execute strategy.
-      std::cout << message->body << '\n';
+      std::print("Message received: {}\n", message->body);
 
       queue_.acknowledge(*message);
     } catch (const std::exception &e) {
-      std::cerr << "Processing failed: " << e.what() << '\n';
+      std::print(stderr, "Processing failed: {}\n", e.what());
     }
   }
 }
