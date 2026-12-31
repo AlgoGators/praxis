@@ -1,15 +1,34 @@
-#include <agxx/math/stats.hpp>
+#include "praxis/worker/worker.hpp"
+#include "sdk_runtime.hpp"
+#include "sqs_message_queue.hpp"
 
+#include <cstdlib>
 #include <iostream>
-#include <vector>
+#include <stdexcept>
 
 int main() {
-  const std::vector<double> values{1.0, 2.0, 3.0, 4.0};
+  praxis::infrastructure::aws::SdkRuntime sdk_runtime;
 
-  const auto average = agxx::math::mean(values);
-  if (!average) {
-    return 1;
+  int exit_code = 0;
+
+  {
+    try {
+      const char *queue_url = std::getenv("PRAXIS_QUEUE_URL");
+
+      if (!queue_url) {
+        throw std::runtime_error("Missing PRAXIS_QUEUE_URL");
+      }
+
+      praxis::infrastructure::aws::SqsMessageQueue queue{queue_url};
+
+      praxis::Worker worker{queue};
+      worker.run();
+
+    } catch (const std::exception &e) {
+      std::cerr << e.what() << '\n';
+      exit_code = 1;
+    }
   }
 
-  std::cout << *average << '\n';
+  return exit_code;
 }
