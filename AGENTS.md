@@ -73,6 +73,7 @@ Organize Praxis into clear layers:
 - Use PostgreSQL for durable application state when persistence is required.
 - Keep networking, messaging, and database dependencies out of domain logic.
 - Introduce frameworks and dependencies only when they solve a concrete problem.
+- Use **C++23** modern libraries like `print`, `optional`, and `expected`.
 
 ## Development Principles
 
