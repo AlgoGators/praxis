@@ -1,0 +1,6 @@
+.git
+build
+Build
+build-*
+compile_commands.json
+CMakeUserPresets.json
